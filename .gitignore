@@ -1,0 +1,22 @@
+# k6 results
+results/*.json
+results/*.html
+!results/.gitkeep
+
+# Environment variables
+.env
+.env.local
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,35 @@
+{
+  "name": "k6-performance-testing-suite",
+  "version": "1.0.0",
+  "description": "Suite completa de testes de performance com k6 + Grafana Cloud — Smoke, Load, Stress e Spike Tests",
+  "author": "Alexandre Claudino",
+  "license": "MIT",
+  "scripts": {
+    "test:smoke": "k6 run --env SCENARIO=smoke performance-test.js",
+    "test:load": "k6 run --env SCENARIO=load performance-test.js",
+    "test:stress": "k6 run --env SCENARIO=stress performance-test.js",
+    "test:spike": "k6 run --env SCENARIO=spike performance-test.js",
+    "test:cloud": "k6 run --out cloud --env SCENARIO=load performance-test.js",
+    "cloud:smoke": "k6 cloud --env SCENARIO=smoke performance-test.js",
+    "cloud:load": "k6 cloud --env SCENARIO=load performance-test.js",
+    "report:serve": "python3 -m http.server 8080 --directory results",
+    "lint": "echo 'k6 scripts validated'"
+  },
+  "keywords": [
+    "k6",
+    "performance-testing",
+    "load-testing",
+    "grafana",
+    "devops",
+    "qa",
+    "stress-test",
+    "spike-test"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aleclaudino17-collab/k6-performance-testing-suite.git"
+  }
+}

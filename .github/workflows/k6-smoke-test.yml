@@ -1,0 +1,53 @@
+# ===================================================================
+# GitHub Actions: k6 Smoke Test
+# ===================================================================
+# Executa Smoke Test automaticamente a cada push na main
+# ou em pull requests. Quality gate de performance.
+# ===================================================================
+
+name: 🔥 k6 Smoke Test (Performance Gate)
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'src/**'
+      - 'config/**'
+      - '**.js'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    name: Smoke Test — Validação de Baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: ⚡ Setup k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '0.52.0'
+
+      - name: 🧪 Run Smoke Test (Local)
+        run: |
+          k6 run             --env SCENARIO=smoke             --env BASE_URL=https://test.k6.io             performance-test.js
+
+      - name: 📊 Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-smoke-results
+          path: results/
+          retention-days: 7
+
+      # - name: 🌩️ Run Smoke Test on Grafana Cloud
+      #   if: github.ref == 'refs/heads/main'
+      #   env:
+      #     K6_CLOUD_TOKEN: ${{ secrets.K6_CLOUD_TOKEN }}
+      #   run: |
+      #     k6 run       #       --out cloud       #       --env SCENARIO=smoke       #       --env BASE_URL=https://test.k6.io       #       performance-test.js
